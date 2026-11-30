@@ -7,8 +7,10 @@ create table if not exists users (
   id text primary key, role text not null check (role in ('patient','doctor','pharmacy','lab','admin')),
   name text not null, username text unique not null, password text default '123456', email text, phone text,
   abha_number text unique, abha_address text unique, dob date, gender text, blood_group text,
-  institution_id text references institutions(id) on delete set null, specialty text,
+  address text, institution_id text references institutions(id) on delete set null, specialty text,
   active boolean default true, created_at timestamptz default now());
+
+alter table users add column if not exists address text;
 
 create table if not exists records (
   id text primary key, patient_id text references users(id) on delete cascade, doctor_id text references users(id) on delete set null,
