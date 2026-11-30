@@ -63,7 +63,10 @@ SESSION_SECRET=your-random-session-secret-key
 
 ---
 
-## 📦 Production Build & Deployment
+## 📦 Production Build & Live Deployment
+
+- **Live Production URL:** [https://abha-portal-pearl.vercel.app](https://abha-portal-pearl.vercel.app)
+- **GitHub Repository:** [https://github.com/tejashr94/abha-portal](https://github.com/tejashr94/abha-portal)
 
 ```bash
 npm run build

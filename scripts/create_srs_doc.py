@@ -674,7 +674,7 @@ def create_srs_document():
     r_dep_lbl.font.bold = True
     r_dep_lbl.font.color.rgb = COLOR_BLACK
 
-    r_dep_url = p_dep.add_run("https://abha-portal.vercel.app")
+    r_dep_url = p_dep.add_run("https://abha-portal-pearl.vercel.app")
     r_dep_url.font.name = "Arial"
     r_dep_url.font.size = Pt(11)
     r_dep_url.font.bold = True
