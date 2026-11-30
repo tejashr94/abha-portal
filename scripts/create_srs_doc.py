@@ -27,45 +27,43 @@ def set_cell_margins(cell, top=100, bottom=100, left=150, right=150):
 def create_srs_document():
     doc = Document()
 
-    # Page Margins (1 inch everywhere)
+    # Page Margins (1.0 inch standard)
     for section in doc.sections:
         section.top_margin = Inches(1.0)
         section.bottom_margin = Inches(1.0)
         section.left_margin = Inches(1.0)
         section.right_margin = Inches(1.0)
 
-    # Palette
-    COLOR_PRIMARY = RGBColor(15, 118, 110)    # Deep Teal (#0f766e)
-    COLOR_SECONDARY = RGBColor(15, 23, 42)    # Slate Navy (#0f172a)
-    COLOR_BODY = RGBColor(51, 65, 85)         # Charcoal Slate (#334155)
-    COLOR_MUTED = RGBColor(100, 116, 139)     # Subtle Grey (#64748b)
+    # Standard Black Color Palette (Strictly black for all headings, labels, and text)
+    COLOR_BLACK = RGBColor(0, 0, 0)           # Pure Black (#000000)
+    COLOR_MUTED_DOTS = RGBColor(120, 120, 120)# Subtle gray dots for TOC
 
     # ------------------ COVER PAGE ------------------
     p_proj = doc.add_paragraph()
     p_proj.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_proj.paragraph_format.space_before = Pt(40)
-    p_proj.paragraph_format.space_after = Pt(6)
+    p_proj.paragraph_format.space_before = Pt(45)
+    p_proj.paragraph_format.space_after = Pt(8)
     r_proj = p_proj.add_run("ONE NATION ONE HEALTH RECORD\nABHA INTEGRATED PLATFORM")
     r_proj.font.name = "Arial"
     r_proj.font.size = Pt(22)
     r_proj.font.bold = True
-    r_proj.font.color.rgb = COLOR_PRIMARY
+    r_proj.font.color.rgb = COLOR_BLACK
 
     p_doc_type = doc.add_paragraph()
     p_doc_type.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_doc_type.paragraph_format.space_after = Pt(24)
+    p_doc_type.paragraph_format.space_after = Pt(20)
     r_doc_type = p_doc_type.add_run("Software Requirements Specification (SRS)")
     r_doc_type.font.name = "Arial"
     r_doc_type.font.size = Pt(14)
     r_doc_type.font.bold = True
-    r_doc_type.font.color.rgb = COLOR_SECONDARY
+    r_doc_type.font.color.rgb = COLOR_BLACK
 
     # Divider line
     p_div = doc.add_paragraph()
     p_div.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_div.paragraph_format.space_after = Pt(30)
-    r_div = p_div.add_run("—" * 36)
-    r_div.font.color.rgb = COLOR_PRIMARY
+    p_div.paragraph_format.space_after = Pt(32)
+    r_div = p_div.add_run("—" * 38)
+    r_div.font.color.rgb = COLOR_BLACK
 
     # Metadata Block
     p_meta = doc.add_paragraph()
@@ -78,11 +76,11 @@ def create_srs_document():
         r1.font.name = "Arial"
         r1.font.size = Pt(11)
         r1.font.bold = True
-        r1.font.color.rgb = COLOR_SECONDARY
+        r1.font.color.rgb = COLOR_BLACK
         r2 = p_meta.add_run(f"{value}\n")
         r2.font.name = "Arial"
         r2.font.size = Pt(11)
-        r2.font.color.rgb = COLOR_BODY
+        r2.font.color.rgb = COLOR_BLACK
 
     add_meta("Course Code", "INT257")
     add_meta("Course Name", "MODERN WEB APPLICATION DEVELOPMENT")
@@ -104,7 +102,7 @@ def create_srs_document():
         r.font.name = "Arial"
         r.font.size = Pt(16)
         r.font.bold = True
-        r.font.color.rgb = COLOR_PRIMARY
+        r.font.color.rgb = COLOR_BLACK
 
     table_rev = doc.add_table(rows=4, cols=5)
     table_rev.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -112,7 +110,7 @@ def create_srs_document():
     row_hdr = table_rev.rows[0]
     for i, h_text in enumerate(headers):
         cell = row_hdr.cells[i]
-        set_cell_background(cell, "0F766E")
+        set_cell_background(cell, "E2E8F0")  # Clean formal light-slate background
         set_cell_margins(cell, top=120, bottom=120, left=150, right=150)
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -120,7 +118,7 @@ def create_srs_document():
         r.font.name = "Arial"
         r.font.size = Pt(10)
         r.font.bold = True
-        r.font.color.rgb = RGBColor(255, 255, 255)
+        r.font.color.rgb = COLOR_BLACK
 
     rev_data = [
         ("1.0", "15 Oct 2026", "Initial requirements definition, user role matrix, and ABDM architecture baseline.", "Kapil Gupta & Tejash Rai", "Reviewed"),
@@ -139,7 +137,7 @@ def create_srs_document():
             r = p.add_run(text)
             r.font.name = "Arial"
             r.font.size = Pt(9.5)
-            r.font.color.rgb = COLOR_BODY
+            r.font.color.rgb = COLOR_BLACK
 
     # ------------------ TABLE OF CONTENTS ------------------
     doc.add_paragraph().paragraph_format.space_before = Pt(20)
@@ -149,7 +147,7 @@ def create_srs_document():
         r.font.name = "Arial"
         r.font.size = Pt(16)
         r.font.bold = True
-        r.font.color.rgb = COLOR_PRIMARY
+        r.font.color.rgb = COLOR_BLACK
 
     toc_items = [
         ("Revision History", "ii"),
@@ -206,23 +204,23 @@ def create_srs_document():
         r_title = p_toc_content.add_run(title)
         r_title.font.name = "Arial"
         r_title.font.size = Pt(10)
-        r_title.font.color.rgb = COLOR_BODY
+        r_title.font.color.rgb = COLOR_BLACK
 
         dots_len = max(3, 72 - len(title) * 2)
         r_dots = p_toc_content.add_run(" " + ". " * dots_len + " ")
         r_dots.font.name = "Arial"
         r_dots.font.size = Pt(8.5)
-        r_dots.font.color.rgb = COLOR_MUTED
+        r_dots.font.color.rgb = COLOR_MUTED_DOTS
 
         r_page = p_toc_content.add_run(f"{page}\n")
         r_page.font.name = "Arial"
         r_page.font.size = Pt(10)
         r_page.font.bold = True
-        r_page.font.color.rgb = COLOR_SECONDARY
+        r_page.font.color.rgb = COLOR_BLACK
 
     doc.add_page_break()
 
-    # Formatting helpers
+    # Formatting helpers (Strictly black for all headings, subheadings, and bold text)
     def add_h1(text):
         h = doc.add_heading(text, level=1)
         h.paragraph_format.space_before = Pt(18)
@@ -231,7 +229,7 @@ def create_srs_document():
             r.font.name = "Arial"
             r.font.size = Pt(15)
             r.font.bold = True
-            r.font.color.rgb = COLOR_PRIMARY
+            r.font.color.rgb = COLOR_BLACK
         return h
 
     def add_h2(text):
@@ -242,7 +240,7 @@ def create_srs_document():
             r.font.name = "Arial"
             r.font.size = Pt(12.5)
             r.font.bold = True
-            r.font.color.rgb = COLOR_SECONDARY
+            r.font.color.rgb = COLOR_BLACK
         return h
 
     def add_h3(text):
@@ -253,7 +251,7 @@ def create_srs_document():
             r.font.name = "Arial"
             r.font.size = Pt(11)
             r.font.bold = True
-            r.font.color.rgb = COLOR_PRIMARY
+            r.font.color.rgb = COLOR_BLACK
         return h
 
     def add_p(text):
@@ -264,7 +262,7 @@ def create_srs_document():
         r = p.add_run(text)
         r.font.name = "Arial"
         r.font.size = Pt(10.5)
-        r.font.color.rgb = COLOR_BODY
+        r.font.color.rgb = COLOR_BLACK
         return p
 
     def add_bullet(bold_prefix, text):
@@ -276,12 +274,12 @@ def create_srs_document():
         r_pre.font.name = "Arial"
         r_pre.font.size = Pt(10.5)
         r_pre.font.bold = True
-        r_pre.font.color.rgb = COLOR_SECONDARY
+        r_pre.font.color.rgb = COLOR_BLACK
 
         r_text = p.add_run(text)
         r_text.font.name = "Arial"
         r_text.font.size = Pt(10.5)
-        r_text.font.color.rgb = COLOR_BODY
+        r_text.font.color.rgb = COLOR_BLACK
         return p
 
     # ------------------ SECTION 1: INTRODUCTION ------------------
@@ -313,9 +311,9 @@ def create_srs_document():
     t_terms_hdr.cells[0].paragraphs[0].add_run("Term / Acronym").font.bold = True
     t_terms_hdr.cells[1].paragraphs[0].add_run("Definition & Context").font.bold = True
     for c in t_terms_hdr.cells:
-        set_cell_background(c, "0F766E")
+        set_cell_background(c, "E2E8F0")
         set_cell_margins(c, 100, 100, 140, 140)
-        c.paragraphs[0].runs[0].font.color.rgb = RGBColor(255, 255, 255)
+        c.paragraphs[0].runs[0].font.color.rgb = COLOR_BLACK
 
     terms_data = [
         ("ABHA", "Ayushman Bharat Health Account. A unique 14-digit number and username@abdm handle that serves as a citizen's lifelong digital health identifier in India."),
@@ -341,11 +339,9 @@ def create_srs_document():
             run = p.add_run(val)
             run.font.name = "Arial"
             run.font.size = Pt(9.5)
+            run.font.color.rgb = COLOR_BLACK
             if c_idx == 0:
                 run.font.bold = True
-                run.font.color.rgb = COLOR_SECONDARY
-            else:
-                run.font.color.rgb = COLOR_BODY
 
     add_h2("1.4 References")
     add_bullet("1. IEEE Std 830-1998", "IEEE Recommended Practice for Software Requirements Specifications, IEEE Computer Society.")
@@ -387,7 +383,7 @@ def create_srs_document():
     u_hdr = table_users.rows[0]
     for idx, title in enumerate(["User Role", "Technical Familiarity", "Core Responsibilities", "Access Boundary"]):
         c = u_hdr.cells[idx]
-        set_cell_background(c, "0F766E")
+        set_cell_background(c, "E2E8F0")
         set_cell_margins(c, 100, 100, 120, 120)
         p = c.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -395,7 +391,7 @@ def create_srs_document():
         r.font.name = "Arial"
         r.font.bold = True
         r.font.size = Pt(9.5)
-        r.font.color.rgb = RGBColor(255, 255, 255)
+        r.font.color.rgb = COLOR_BLACK
 
     user_rows = [
         ("Patient / Citizen", "Basic to Average", "Registers ABHA, views health locker, manages doctor consent, changes password.", "Personal Records Only"),
@@ -416,7 +412,7 @@ def create_srs_document():
             run = p.add_run(text)
             run.font.name = "Arial"
             run.font.size = Pt(9.0)
-            run.font.color.rgb = COLOR_BODY
+            run.font.color.rgb = COLOR_BLACK
 
     add_h2("2.4 General Constraints")
     add_bullet("Regulatory Conformance", "The system design complies with the Digital Personal Data Protection (DPDP) Act 2023, DISHA healthcare data rules, and NHA ABDM guidelines.")
@@ -591,7 +587,7 @@ def create_srs_document():
     d0_hdr = table_dfd0.rows[0]
     for idx, title in enumerate(["External Entity", "Data Sent to Platform", "Data Received from Platform"]):
         c = d0_hdr.cells[idx]
-        set_cell_background(c, "0F766E")
+        set_cell_background(c, "E2E8F0")
         set_cell_margins(c, 100, 100, 120, 120)
         p = c.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -599,7 +595,7 @@ def create_srs_document():
         r.font.name = "Arial"
         r.font.bold = True
         r.font.size = Pt(9.5)
-        r.font.color.rgb = RGBColor(255, 255, 255)
+        r.font.color.rgb = COLOR_BLACK
 
     dfd0_data = [
         ("Citizen / Patient", "14-digit ABHA number, personal demographics, password, consent grants/revocations, uploaded records.", "ABHA digital card, session cookie, medical history, prescriptions, lab results, access logs."),
@@ -620,7 +616,7 @@ def create_srs_document():
             run = p.add_run(text)
             run.font.name = "Arial"
             run.font.size = Pt(9.0)
-            run.font.color.rgb = COLOR_BODY
+            run.font.color.rgb = COLOR_BLACK
 
     add_h3("4.1.2 Level 1 DFD (Subsystem Decomposition)")
     add_p("The Level 1 DFD breaks the system into six primary subsystems interacting with the Supabase database tables:")
@@ -652,14 +648,14 @@ def create_srs_document():
     r_git_lbl.font.name = "Arial"
     r_git_lbl.font.size = Pt(11)
     r_git_lbl.font.bold = True
-    r_git_lbl.font.color.rgb = COLOR_SECONDARY
+    r_git_lbl.font.color.rgb = COLOR_BLACK
 
     r_git_url = p_git.add_run("https://github.com/tejashr94/abha-portal")
     r_git_url.font.name = "Arial"
     r_git_url.font.size = Pt(11)
     r_git_url.font.bold = True
     r_git_url.font.underline = True
-    r_git_url.font.color.rgb = COLOR_PRIMARY
+    r_git_url.font.color.rgb = COLOR_BLACK
 
     add_bullet("Repository Name", "tejashr94/abha-portal")
     add_bullet("Main Branch", "main")
@@ -676,14 +672,14 @@ def create_srs_document():
     r_dep_lbl.font.name = "Arial"
     r_dep_lbl.font.size = Pt(11)
     r_dep_lbl.font.bold = True
-    r_dep_lbl.font.color.rgb = COLOR_SECONDARY
+    r_dep_lbl.font.color.rgb = COLOR_BLACK
 
     r_dep_url = p_dep.add_run("https://abha-portal.vercel.app")
     r_dep_url.font.name = "Arial"
     r_dep_url.font.size = Pt(11)
     r_dep_url.font.bold = True
     r_dep_url.font.underline = True
-    r_dep_url.font.color.rgb = COLOR_PRIMARY
+    r_dep_url.font.color.rgb = COLOR_BLACK
 
     add_bullet("Hosting Platform", "Vercel Cloud Platform (Global Edge Network)")
     add_bullet("Database Backend", "Supabase PostgreSQL (AWS ap-southeast-1)")
@@ -694,7 +690,7 @@ def create_srs_document():
     # Output path
     output_path = r"c:\Users\91950\Downloads\abha-portal\abha-portal\ABHA_Portal_SRS_Report.docx"
     doc.save(output_path)
-    print(f"SRS Document successfully generated at: {output_path}")
+    print(f"SRS Document successfully generated in strict black headings at: {output_path}")
 
 if __name__ == "__main__":
     create_srs_document()
