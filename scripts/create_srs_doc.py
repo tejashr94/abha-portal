@@ -27,16 +27,16 @@ def set_cell_margins(cell, top=100, bottom=100, left=150, right=150):
 def create_srs_document():
     doc = Document()
 
-    # Page Margins (1.0 inch standard)
+    # Standard Margins (1.0 inch on all sides)
     for section in doc.sections:
         section.top_margin = Inches(1.0)
         section.bottom_margin = Inches(1.0)
         section.left_margin = Inches(1.0)
         section.right_margin = Inches(1.0)
 
-    # Standard Black Color Palette (Strictly black for all headings, labels, and text)
-    COLOR_BLACK = RGBColor(0, 0, 0)           # Pure Black (#000000)
-    COLOR_MUTED_DOTS = RGBColor(120, 120, 120)# Subtle gray dots for TOC
+    # All text, headings, and labels must be strictly black
+    COLOR_BLACK = RGBColor(0, 0, 0)
+    COLOR_DOTS = RGBColor(120, 120, 120)
 
     # ------------------ COVER PAGE ------------------
     p_proj = doc.add_paragraph()
@@ -52,13 +52,13 @@ def create_srs_document():
     p_doc_type = doc.add_paragraph()
     p_doc_type.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_doc_type.paragraph_format.space_after = Pt(20)
-    r_doc_type = p_doc_type.add_run("Software Requirements Specification (SRS)")
+    r_doc_type = p_doc_type.add_run("Software Requirements Specification")
     r_doc_type.font.name = "Arial"
     r_doc_type.font.size = Pt(14)
     r_doc_type.font.bold = True
     r_doc_type.font.color.rgb = COLOR_BLACK
 
-    # Divider line
+    # Decorative Line
     p_div = doc.add_paragraph()
     p_div.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_div.paragraph_format.space_after = Pt(32)
@@ -82,13 +82,13 @@ def create_srs_document():
         r2.font.size = Pt(11)
         r2.font.color.rgb = COLOR_BLACK
 
-    add_meta("Course Code", "INT257")
-    add_meta("Course Name", "MODERN WEB APPLICATION DEVELOPMENT")
-    add_meta("Project Title", "ABHA Integrated Digital Health Record Platform")
-    add_meta("Prepared For", "Continuous Assessment 3 (CA3)")
-    add_meta("Academic Session", "Autumn 2026")
+    add_meta("Course Code", "INT252")
+    add_meta("Course Name", "WEB APP DEVELOPMENT WITH REACTJS")
+    add_meta("Project Name", "One Nation One Health Record – ABHA Integrated Platform")
     add_meta("Student Names", "Kapil Gupta & Tejash Rai")
-    add_meta("Registration Numbers", "12404840 (Kapil Gupta)  ·  12412964 (Tejash Rai)")
+    add_meta("Student Registration Numbers", "12404840 (Kapil Gupta)  ·  12412964 (Tejash Rai)")
+    add_meta("Prepared for", "Continuous Assessment 3")
+    add_meta("Academic Session", "Autumn 2026")
     add_meta("Platform Administrators", "kapiilgupta05@gmail.com  ·  tejashr94@gmail.com")
     add_meta("Submission Date", "November 30, 2026")
 
@@ -110,7 +110,7 @@ def create_srs_document():
     row_hdr = table_rev.rows[0]
     for i, h_text in enumerate(headers):
         cell = row_hdr.cells[i]
-        set_cell_background(cell, "E2E8F0")  # Clean formal light-slate background
+        set_cell_background(cell, "E2E8F0")
         set_cell_margins(cell, top=120, bottom=120, left=150, right=150)
         p = cell.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -123,7 +123,7 @@ def create_srs_document():
     rev_data = [
         ("1.0", "15 Oct 2026", "Initial requirements definition, user role matrix, and ABDM architecture baseline.", "Kapil Gupta & Tejash Rai", "Reviewed"),
         ("1.1", "12 Nov 2026", "Added dynamic doctor directory, consent manager, and clinical consultation flow.", "Kapil Gupta", "Approved"),
-        ("2.0", "30 Nov 2026", "Full CA3 release: Supabase integration, password auth, password change in profile, high-tech consent button, and live Vercel deployment.", "Tejash Rai & Kapil Gupta", "Final CA3")
+        ("2.0", "30 Nov 2026", "Full CA3 release: INT252 React 19 App Router, Supabase PostgreSQL, password auth, password change in profile, cyber consent button, and live Vercel deployment.", "Tejash Rai & Kapil Gupta", "Final CA3")
     ]
     for row_idx, data in enumerate(rev_data, start=1):
         row = table_rev.rows[row_idx]
@@ -194,8 +194,8 @@ def create_srs_document():
         ("        4.1.1 Level 0 DFD (Context Diagram)", "23"),
         ("        4.1.2 Level 1 DFD (Subsystem Decomposition)", "24"),
         ("        4.1.3 Level 2 DFD (Electronic Consent Flow)", "25"),
-        ("5. GitHub Link", "26"),
-        ("6. Deployed Link", "26")
+        ("5. Github link", "26"),
+        ("6. DEPLOYED LINK", "26")
     ]
 
     p_toc_content = doc.add_paragraph()
@@ -210,7 +210,7 @@ def create_srs_document():
         r_dots = p_toc_content.add_run(" " + ". " * dots_len + " ")
         r_dots.font.name = "Arial"
         r_dots.font.size = Pt(8.5)
-        r_dots.font.color.rgb = COLOR_MUTED_DOTS
+        r_dots.font.color.rgb = COLOR_DOTS
 
         r_page = p_toc_content.add_run(f"{page}\n")
         r_page.font.name = "Arial"
@@ -284,47 +284,48 @@ def create_srs_document():
 
     # ------------------ SECTION 1: INTRODUCTION ------------------
     add_h1("1. Introduction")
-    add_p("In traditional Indian healthcare, patient health records are scattered across countless physical files, paper prescriptions, lab reports, and separate hospital databases. Whenever someone consults a doctor at a new hospital or travels across states, their past medical history is almost always unavailable. Patients carry envelopes full of diagnostic printouts, which frequently get lost, damaged, or misfiled. This leads to doctors repeating expensive blood tests or scans, prescription errors due to unknown drug allergies, and avoidable delays during critical medical emergencies.")
+    add_p("The introduction to the Software Requirement Specification (SRS) document provides a comprehensive overview of the complete SRS for the 'One Nation One Health Record – ABHA Integrated Platform'. This document contains all the necessary architectural, functional, and behavioral specifications required by software engineers and evaluators to understand, verify, and assess the system developed for INT252: Web App Development with ReactJS.")
 
-    add_p("To overcome these problems, the Government of India created the Ayushman Bharat Digital Mission (ABDM) under the National Health Authority (NHA). The goal is to provide every citizen with a lifelong digital health account (ABHA) and create an interoperable digital network connecting patients, hospitals, clinics, diagnostic centers, and pharmacies across India.")
+    add_p("Historically, patient health records across India have been maintained in isolated physical files, prescription slips, and independent local clinic databases. When individuals move between healthcare providers or travel across state borders, their clinical history becomes inaccessible. Patients are forced to carry folders of diagnostic printouts, which are frequently misplaced, damaged, or incomplete. This fragmentation results in redundant and expensive medical testing, increased risks of medication errors, and critical delays during emergencies.")
 
-    add_p("This Software Requirements Specification (SRS) details the requirements, architectural design, and operational behavior of the 'One Nation One Health Record – ABHA Integrated Platform'. Built for Continuous Assessment 3 in INT257 (Modern Web Application Development) by Kapil Gupta and Tejash Rai, the platform provides a complete, working implementation of ABDM principles using modern web technologies—specifically Next.js 16, React 19, Tailwind CSS v4, and Supabase PostgreSQL.")
+    add_p("To resolve these challenges, the Government of India launched the Ayushman Bharat Digital Mission (ABDM) through the National Health Authority (NHA). The initiative establishes a unified digital health backbone where every citizen possesses an Ayushman Bharat Health Account (ABHA). This SRS document specifies the implementation of that vision, engineered by Kapil Gupta (12404840) and Tejash Rai (12412964) as our Continuous Assessment 3 project for INT252, using modern React 19, Next.js 16 (App Router), Tailwind CSS v4, and Supabase PostgreSQL.")
 
     add_h2("1.1 Purpose")
-    add_p("The purpose of this document is to specify all functional, non-functional, and interface requirements for the ABHA Integrated Platform. It serves as the primary technical specification for software development, code reviews, quality verification, and academic evaluation for INT257 CA3. The intended readers include course instructors, project evaluators, software developers, and external technical reviewers evaluating the platform's adherence to web engineering standards and ABDM guidelines.")
+    add_p("The purpose of this Software Requirements Specification is to establish a rigorous, clear, and unambiguous definition of the software capabilities, external interfaces, data flow models, and quality attributes for the ABHA Integrated Platform. The intended audience includes course instructors and academic evaluators for INT252: Web App Development with ReactJS, software developers, technical reviewers, and healthcare systems integrators evaluating modern React and Next.js web application architectures.")
 
     add_h2("1.2 Scope")
-    add_p("The software product being developed is titled 'One Nation One Health Record – ABHA Integrated Platform' (abbreviated as ABHA Portal).")
-    add_p("The system delivers the following key capabilities:")
-    add_bullet("Citizen Health Identification", "Enables Indian citizens to create their digital health account using a unique 14-digit ABHA number (e.g. 91-9876-5432-1098) and a memorable ABHA address (e.g. tejash.rai@abdm).")
-    add_bullet("Secure Password Authentication", "Employs standard, reliable password-based authentication for all accounts. Patients create their password during registration; hospital doctors, pharmacists, and lab technicians receive credentials directly from the platform administrator. Every user can change their password anytime via their profile.")
-    add_bullet("Personal Health Locker", "Gives citizens a secure digital repository to view their medical consultations, prescriptions, lab reports, and upload prior diagnostic files.")
-    add_bullet("Patient-Driven Consent Manager", "Implements an electronic consent protocol where patients search for accredited doctors across registered hospitals (e.g., AIIMS New Delhi, PGIMER Chandigarh) and grant time-limited access (from 24 hours to 1 year) with one-click revocation.")
-    add_bullet("Dedicated Clinical & Institutional Workspaces", "Offers distinct dashboards tailored for Doctors (OPD consultations, digital prescriptions, lab orders), Pharmacists (prescription verification and fulfillment), Laboratories (specimen logging and result entry), and Administrators (institutional management, staff provisioning, and audit logs).")
-    add_bullet("Preventive Health Hub & Localization", "Provides disease guidelines, an interactive BMI calculator, first-aid protocols, national scheme connections (PM-JAY, Jan Aushadhi), and complete multilingual localization in English, Hindi, Urdu (with RTL layout), and Punjabi.")
-    add_bullet("Scope Exclusions", "The system does not process financial transactions, medical billing, or insurance claim reimbursements. Institutional accounts (hospitals, labs, pharmacies) cannot self-register; they are created solely by administrators to prevent identity fraud.")
+    add_p("The software product specified by this document is titled 'One Nation One Health Record – ABHA Integrated Platform' (abbreviated as ABHA Portal).")
+    add_p("The system accomplishes the following key objectives and functional capabilities:")
+    add_bullet("National Digital Health Identification", "Enables Indian citizens to self-register their digital health account using their official 14-digit ABHA number (e.g. 91-9876-5432-1098), establishing a permanent username@abdm handle.")
+    add_bullet("Secure Password-Based Authentication", "Provides robust password authentication for all roles. Patients define their password during signup; healthcare professionals (doctors, pharmacists, laboratory technicians) receive credentials provisioned by platform administrators. All users can change their password directly in their profile section.")
+    add_bullet("Patient Personal Health Locker", "Delivers an accessible digital repository where citizens can view clinical consultation summaries, doctor prescriptions, and laboratory reports, with optional file attachment uploads (PDF, JPEG, PNG up to 5MB).")
+    add_bullet("Electronic Consent Manager", "Empowers patients to search accredited doctors across registered hospitals (e.g., AIIMS New Delhi, PGIMER Chandigarh) and grant time-bounded clinical access (from 24 hours to 1 year) using a high-tech cyber consent button, with instant revocation capability.")
+    add_bullet("Dedicated Role-Based Workspaces", "Implements five distinct consoles: Patient Health Locker, Doctor Clinical Console (consultation notes, digital prescriptions, lab orders), Pharmacy Dispensation Desk (prescription fulfillment and generic medicine lookup), Diagnostic Laboratory Hub (specimen collection and quantitative report publishing), and Administrator Console (facility management, staff provisioning, and audit logs).")
+    add_bullet("Preventive Health Hub & National Schemes", "Provides disease education across six clinical domains, an interactive BMI calculator with risk classification, emergency first-aid protocols, and direct integration with government health schemes (PM-JAY, Jan Aushadhi, e-Sanjeevani, U-WIN).")
+    add_bullet("Four-Language Localization Engine", "Supports complete localized user interface switching across English (en), Hindi (hi), Urdu (ur, with native Right-to-Left RTL typography), and Punjabi (pa).")
+    add_bullet("Explicit Scope Exclusions", "The system does not process commercial billing, payment gateway transactions, or insurance claim reimbursements. Institutional accounts cannot self-register to prevent fraudulent healthcare impersonation.")
 
     add_h2("1.3 Definitions, Acronyms, and Abbreviations")
     table_terms = doc.add_table(rows=11, cols=2)
     table_terms.alignment = WD_TABLE_ALIGNMENT.CENTER
     t_terms_hdr = table_terms.rows[0]
     t_terms_hdr.cells[0].paragraphs[0].add_run("Term / Acronym").font.bold = True
-    t_terms_hdr.cells[1].paragraphs[0].add_run("Definition & Context").font.bold = True
+    t_terms_hdr.cells[1].paragraphs[0].add_run("Definition & Architectural Context").font.bold = True
     for c in t_terms_hdr.cells:
         set_cell_background(c, "E2E8F0")
         set_cell_margins(c, 100, 100, 140, 140)
         c.paragraphs[0].runs[0].font.color.rgb = COLOR_BLACK
 
     terms_data = [
-        ("ABHA", "Ayushman Bharat Health Account. A unique 14-digit number and username@abdm handle that serves as a citizen's lifelong digital health identifier in India."),
+        ("ABHA", "Ayushman Bharat Health Account. A unique 14-digit identifier and username@abdm handle that serves as a citizen's lifelong digital health identifier in India."),
         ("ABDM", "Ayushman Bharat Digital Mission. The national digital healthcare framework governed by the National Health Authority (NHA), MoHFW."),
+        ("React 19", "The latest major release of the React library featuring React Server Components, Server Actions, useActionState, and improved concurrent rendering."),
         ("EHR / EMR", "Electronic Health Record / Electronic Medical Record. Digital health records consisting of clinical consultation notes, prescriptions, and lab investigations."),
         ("HIP", "Health Information Provider. A healthcare entity (hospital, diagnostic lab, clinic) that produces clinical documentation."),
         ("HIU", "Health Information User. A clinical entity (e.g., consulting physician) requesting access to a patient's historical records with consent."),
         ("RBAC", "Role-Based Access Control. Authorization mechanism restricting system operations based on assigned user roles (patient, doctor, pharmacy, lab, admin)."),
         ("DPDP Act 2023", "Digital Personal Data Protection Act, 2023. Indian legislation establishing legal standards for storing and processing personal and health data."),
         ("DISHA", "Digital Information Security in Healthcare Act. Benchmark regulations mandating patient consent before accessing medical records."),
-        ("Server Action", "Next.js 16 server-side asynchronous function executing database mutations without exposing API endpoints or credentials to the client."),
         ("Supabase", "Cloud database platform built on PostgreSQL providing row-level security, high-performance indexing, and database connection pooling.")
     ]
     for row_idx, (t_term, t_def) in enumerate(terms_data, start=1):
@@ -346,31 +347,31 @@ def create_srs_document():
     add_h2("1.4 References")
     add_bullet("1. IEEE Std 830-1998", "IEEE Recommended Practice for Software Requirements Specifications, IEEE Computer Society.")
     add_bullet("2. National Health Authority (NHA)", "ABDM Technical Architecture and Milestone Specifications (M1, M2, M3), Ministry of Health & Family Welfare, Govt. of India.")
-    add_bullet("3. Digital Personal Data Protection Act, 2023", "Ministry of Law and Justice, Government of India (Gazette of India).")
-    add_bullet("4. Next.js 16 & React 19 Documentation", "Vercel Inc. (nextjs.org/docs), Server Actions, App Router Architecture, and React Server Components.")
+    add_bullet("3. React 19 & Next.js 16 Documentation", "React Core Team & Vercel Inc., Server Components, Server Actions, and Modern Web Application Patterns.")
+    add_bullet("4. Digital Personal Data Protection Act, 2023", "Ministry of Law and Justice, Government of India (The Gazette of India).")
     add_bullet("5. Supabase Documentation", "Supabase Inc. (supabase.com/docs), PostgreSQL database configuration, Service Role authentication, and PostgREST API.")
 
     add_h2("1.5 Overview")
-    add_p("The rest of this specification is organized into three major sections. Section 2 (General Description) gives a high-level picture of the system, including its relationship to existing healthcare setups, main user categories, practical constraints, and working assumptions. Section 3 (Specific Requirements) provides detailed, testable specifications for every feature—user interfaces, hardware and software connections, functional use-case requirements (Sections 3.2.1 through 3.2.10), and measurable non-functional requirements. Section 4 (Analysis Models) walks through Level 0, Level 1, and Level 2 Data Flow Diagrams (DFDs) illustrating how health data, consent tokens, and medical files move through the application. Finally, Sections 5 and 6 provide the official project GitHub repository and deployed Vercel application links.")
+    add_p("The remainder of this specification is organized into three major sections. Section 2 (General Description) describes the operational context, product functions, user profiles, constraints, and environmental assumptions. Section 3 (Specific Requirements) articulates the precise engineering specifications, including external user and hardware interfaces, functional use-case requirements (Sections 3.2.1 through 3.2.10), and measurable non-functional attributes (Performance, Reliability, Security, Maintainability, Portability). Section 4 (Analysis Models) presents Level 0, Level 1, and Level 2 Data Flow Diagrams (DFDs) detailing the flow of clinical data, consent tokens, and medical files. Sections 5 and 6 present the official project GitHub repository and deployed Vercel application links.")
 
     doc.add_page_break()
 
     # ------------------ SECTION 2: GENERAL DESCRIPTION ------------------
     add_h1("2. General Description")
-    add_p("This section describes the practical context in which the ABHA portal operates, summarizing the primary functions, who will use them, and the engineering conditions shaping its implementation.")
+    add_p("This section describes the general factors that influence the product and its requirements. It establishes the operational context without stating low-level technical specifications.")
 
     add_h2("2.1 Product Perspective")
-    add_p("The ABHA Integrated Platform acts as an interoperable digital bridge connecting separate healthcare participants across India. Instead of attempting to replace individual hospital management systems (like those inside AIIMS or PGIMER), it provides an overarching, patient-centric gateway. It treats the citizen as the true owner of their medical data, allowing clinical records from different facilities to be linked to a single ABHA account.")
-    add_p("Technically, the system is designed as a modern web application built on Next.js 16 (App Router) and React 19. It runs directly on desktop and mobile browsers without requiring proprietary client software or plugins. The backend uses Server Actions and connects to a managed Supabase PostgreSQL cloud database, providing seamless data persistence, automatic indexing, and built-in audit trails.")
+    add_p("The ABHA Integrated Platform operates as an overarching, patient-centric Health Information Exchange (HIE) bridge aligned with the ABDM federated architecture. Rather than replacing existing Hospital Management Information Systems (HMIS) or Laboratory Information Systems (LIS), it links disparate healthcare entities into a unified longitudinal record owned entirely by the citizen.")
+    add_p("As part of the INT252 curriculum, the application is engineered using modern React 19 and Next.js 16 App Router architecture. It operates directly within standard desktop and mobile web browsers without requiring native client plugins. The backend utilizes Next.js Server Actions connecting to a cloud Supabase PostgreSQL database with connection pooling, automated indexing, and strict schema validation.")
 
     add_h2("2.2 Product Functions")
-    add_p("The main functions delivered by the platform are:")
-    add_bullet("Universal ABHA Identity & Registration", "Patients self-register by providing their 14-digit ABHA number, creating a unique @abdm username, and setting their personal password.")
-    add_bullet("Password-Based Authentication & Profile Updates", "Role-aware login using ABHA ID, username, or email along with a secure password. Every user can change their password directly inside their profile, updating the database in real time.")
-    add_bullet("Patient Health Locker", "Citizens can view past consultations, doctor prescriptions, and laboratory reports, as well as upload files (PDF, JPEG, PNG) of prior medical checkups.")
-    add_bullet("Electronic Consent Delegation", "Patients can search a multi-hospital directory of doctors (e.g. Dr. Ananya Sharma at AIIMS New Delhi) and grant temporary access (from 24 hours to 1 year) using a high-tech cyber consent button, with instant revocation capability.")
-    add_bullet("Doctor Clinical Workspace", "Physicians look up consented patients, review past diagnoses, record clinical examination notes, author digital prescriptions, and order diagnostic laboratory panels.")
-    add_bullet("Pharmacy Fulfillment & Generic Medicine Finder", "Pharmacists review digital prescriptions, update fulfillment status to 'Dispensed', and find affordable generic alternatives through PM Bhartiya Janaushadhi data.")
+    add_p("The primary functional capabilities offered by the system are summarized below:")
+    add_bullet("Universal ABHA Identity & Registration", "Citizens self-register with their 14-digit ABHA number, select an @abdm username, and set their personal password.")
+    add_bullet("Password Authentication & Profile Management", "Role-aware login using ABHA ID, username, or email with a password. Every user can change their password directly inside their profile, updating the database in real time.")
+    add_bullet("Patient Health Locker", "Citizens view past consultations, doctor prescriptions, and laboratory reports, and upload digital attachments (PDF, JPEG, PNG) of previous health encounters.")
+    add_bullet("Electronic Consent Delegation", "Patients search a multi-hospital directory of doctors (e.g. Dr. Ananya Sharma at AIIMS New Delhi) and grant temporary access (24 hours to 1 year) using a high-tech cyber consent button, with instant revocation capability.")
+    add_bullet("Doctor Clinical Workspace", "Physicians search consented patients, review medical histories, record clinical findings, author digital prescriptions, and requisition laboratory tests.")
+    add_bullet("Pharmacy Fulfillment & Generic Medicine Lookup", "Pharmacists review digital prescriptions, update fulfillment status to 'Dispensed', and find affordable generic alternatives through PM Bhartiya Janaushadhi data.")
     add_bullet("Diagnostic Laboratory Desk", "Pathology centers log specimen collection, enter quantitative test results (CBC, Fasting Blood Sugar, Lipid Profile), and issue certified reports directly to the patient's locker.")
     add_bullet("Admin Governance & Audit Trail", "Platform administrators onboard institutions, manage user access states, and review an immutable security audit log of every system transaction.")
     add_bullet("Public Health Education & National Schemes", "Educational material across six disease categories, an interactive BMI calculator, first-aid steps, and one-click access to official portals (PM-JAY, e-Sanjeevani, U-WIN).")
@@ -415,9 +416,9 @@ def create_srs_document():
             run.font.color.rgb = COLOR_BLACK
 
     add_h2("2.4 General Constraints")
-    add_bullet("Regulatory Conformance", "The system design complies with the Digital Personal Data Protection (DPDP) Act 2023, DISHA healthcare data rules, and NHA ABDM guidelines.")
+    add_bullet("Regulatory Conformance", "The system strictly adheres to the Digital Personal Data Protection (DPDP) Act 2023, DISHA healthcare data rules, and NHA ABDM M1-M3 guidelines.")
     add_bullet("Institutional Access Governance", "To prevent unauthorized institutional spoofing, hospitals, pharmacies, and diagnostic laboratories cannot self-register. Credentials are provided solely through the platform administrators (contacts: tejashr94@gmail.com and kapiilgupta05@gmail.com).")
-    add_bullet("Framework & Runtime Standards", "Developed strictly with Next.js 16 (App Router) and React 19 using pure JavaScript (JSX). Data mutations occur exclusively via Server Actions.")
+    add_bullet("Framework & Runtime Standards", "Developed strictly with React 19 and Next.js 16 (App Router) using pure JavaScript (JSX). Data mutations occur exclusively via Server Actions.")
     add_bullet("Privacy & Consent Enforcement", "Doctors cannot open or view a patient's medical records without an active, unexpired, and unrevoked electronic consent token granted specifically to them.")
 
     add_h2("2.5 Assumptions and Dependencies")
@@ -569,7 +570,7 @@ def create_srs_document():
 
     add_h2("3.9 Other Requirements")
     add_bullet("Administrative Onboarding Protocol", "Hospitals, pharmacies, and labs must obtain access credentials from platform administrators (tejashr94@gmail.com and kapiilgupta05@gmail.com); self-registration is reserved strictly for patients.")
-    add_bullet("Academic & Project Attribution", "The platform clearly displays its project credits in the application metadata: Team ABHA — Kapil Gupta (12404840) & Tejash Rai (12412964), Course INT257, Autumn 2026.")
+    add_bullet("Academic & Project Attribution", "The platform clearly displays its project credits in the application metadata: Team ABHA — Kapil Gupta (12404840) & Tejash Rai (12412964), Course INT252: Web App Development with ReactJS, Autumn 2026.")
 
     doc.add_page_break()
 
@@ -638,8 +639,8 @@ def create_srs_document():
     doc.add_page_break()
 
     # ------------------ SECTION 5 & 6: GITHUB & DEPLOYED LINKS ------------------
-    add_h1("5. GitHub Link")
-    add_p("The complete source code for the platform—including Next.js App Router pages, Server Actions, UI components, Supabase schema scripts, and multilingual translation dictionaries—is maintained in the project GitHub repository:")
+    add_h1("5. Github link")
+    add_p("The complete source code for the platform—including Next.js App Router pages, Server Actions, React 19 UI components, Supabase schema scripts, and multilingual translation dictionaries—is maintained in the project GitHub repository:")
 
     p_git = doc.add_paragraph()
     p_git.paragraph_format.space_before = Pt(8)
@@ -659,10 +660,11 @@ def create_srs_document():
 
     add_bullet("Repository Name", "tejashr94/abha-portal")
     add_bullet("Main Branch", "main")
-    add_bullet("Key Technologies", "Next.js 16 (App Router), React 19, Tailwind CSS v4, Supabase (PostgreSQL)")
+    add_bullet("Course & Curriculum", "INT252: Web App Development with ReactJS (Autumn 2026)")
+    add_bullet("Key Technologies", "React 19, Next.js 16 (App Router), Tailwind CSS v4, Supabase (PostgreSQL)")
     add_bullet("Authors & Contributors", "Kapil Gupta (Registration No: 12404840) & Tejash Rai (Registration No: 12412964)")
 
-    add_h1("6. Deployed Link")
+    add_h1("6. DEPLOYED LINK")
     add_p("The ABHA Integrated Platform is deployed live in production on Vercel cloud infrastructure, connected directly to the cloud Supabase PostgreSQL database:")
 
     p_dep = doc.add_paragraph()
@@ -690,7 +692,7 @@ def create_srs_document():
     # Output path
     output_path = r"c:\Users\91950\Downloads\abha-portal\abha-portal\ABHA_Portal_SRS_Report.docx"
     doc.save(output_path)
-    print(f"SRS Document successfully generated in strict black headings at: {output_path}")
+    print(f"SRS Document successfully generated for INT252 in strict black at: {output_path}")
 
 if __name__ == "__main__":
     create_srs_document()
