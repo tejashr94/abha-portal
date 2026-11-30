@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NF() { return <div className="grid place-items-center py-20 text-center"><div className="text-6xl">🔒</div><h2 className="mt-3 text-xl font-bold">Not found or not permitted</h2><p className="text-sm text-slate-500">The item doesn't exist, or you don't have consent to view it.</p><Link href="/dashboard" className="mt-4 rounded-xl bg-teal-600 px-5 py-2 font-semibold text-white">Dashboard</Link></div>; }
